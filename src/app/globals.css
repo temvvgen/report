@@ -1,3 +1,10 @@
+/* Hide scrollbar utility */
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
 @import "tailwindcss";
 
 :root {
@@ -23,4 +30,49 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes walk {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(80vw);
+  }
+}
+
+.animate-walk {
+  animation: walk 30s linear infinite;
+}
+
+@keyframes step {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(3px);
+  }
+}
+
+.animate-step {
+  animation: step 1s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* small fade-in for hero crossfade */
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
 }
